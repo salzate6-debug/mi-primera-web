@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reflejo Barber Shop</title>
   <link rel="stylesheet" href="estilos.css" />
+  <script src="reservas.js" defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -14,6 +15,7 @@
         <a href="#servicios">Servicios</a>
         <a href="#barberos">Barberos</a>
         <a href="#galeria">Estilos</a>
+        <a href="#cita" class="btn">Pedir cita</a>
       </nav>
     </header>
 
@@ -21,7 +23,8 @@
     <section class="hero">
       <h1>Tu estilo, sin enredos ni chats perdidos</h1>
       <p>
-        Consulta servicios y precios, conoce a los barberos y revisa estilos de referencia.
+        Consulta servicios y precios, mira quién te atiende, revisa estilos de referencia
+        y simula una cita con fecha, hora y vista previa de la confirmación.
       </p>
     </section>
 
@@ -60,6 +63,67 @@
           <div class="thumb">Clásico Ejecutivo</div>
           <span class="tag">Tijera y acabado natural</span>
         </div>
+      </div>
+    </section>
+
+    <section class="card" id="cita">
+      <h2>Solicitud Rápida de Cita</h2>
+      <p class="form-note">Modo de prueba. La simulación no guarda citas ni envía correos.</p>
+      <form id="formCita">
+        <div class="form-grid">
+          <div class="field">
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required />
+          </div>
+          <div class="field">
+            <label for="correo">Correo para notificación</label>
+            <input type="email" id="correo" placeholder="ejemplo@correo.com" required />
+          </div>
+          <div class="field">
+            <label for="servicio">Servicio</label>
+            <select id="servicio">
+              <option value="Corte de cabello ($20.000)">Corte de cabello - $20.000</option>
+              <option value="Corte + Barba ($32.000)">Corte + Barba - $32.000</option>
+              <option value="Arreglo de barba ($15.000)">Arreglo de barba - $15.000</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="barbero">Barbero</label>
+            <select id="barbero">
+              <option value="Carlos">Carlos</option>
+              <option value="Andrés">Andrés</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fecha">Fecha de la cita</label>
+            <input type="date" id="fecha" required />
+          </div>
+          <div class="field">
+            <label for="hora">Hora de ejemplo</label>
+            <select id="hora" required>
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="10:30 AM">10:30 AM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="04:00 PM">04:00 PM</option>
+              <option value="06:00 PM">06:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Simular reserva y notificación</button>
+        </div>
+      </form>
+
+      <div class="preview-mail" id="previewMail" role="status" hidden>
+        <h3>Vista previa de la confirmación</h3>
+        <p><strong>Para:</strong> <span data-preview="correo"></span></p>
+        <p><strong>Asunto:</strong> Confirmación de reserva - Reflejo Barber Shop</p>
+        <p class="preview-message">
+          Hola <strong data-preview="nombre"></strong>, elegiste <strong data-preview="servicio"></strong>
+          con <strong data-preview="barbero"></strong> el <strong data-preview="fecha"></strong>
+          a las <strong data-preview="hora"></strong>.
+        </p>
       </div>
     </section>
     </main>
