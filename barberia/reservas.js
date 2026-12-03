@@ -10,8 +10,20 @@ function localDate(now) {
   return year + "-" + month + "-" + day;
 }
 
-fields.fecha.min = localDate(new Date());
+const dateFormat = new Intl.DateTimeFormat("es-CO", { dateStyle: "long" });
+
+function refreshMinimumDate() {
+  fields.fecha.min = localDate(new Date());
+}
+
+function displayDate(isoDate) {
+  const date = new Date(isoDate + "T12:00:00");
+  return Number.isFinite(date.getTime()) ? dateFormat.format(date) : isoDate;
+}
+
+refreshMinimumDate();
 fields.fecha.value = fields.fecha.min;
+fields.fecha.addEventListener("focus", refreshMinimumDate);
 fields.nombre.addEventListener("input", () => fields.nombre.setCustomValidity(""));
 
 for (const link of document.querySelectorAll("[data-servicio]")) {
@@ -23,6 +35,8 @@ for (const link of document.querySelectorAll("[data-servicio]")) {
 
 form.addEventListener("submit", event => {
   event.preventDefault();
+  refreshMinimumDate();
+  if (!fields.fecha.reportValidity()) return;
 
   const name = fields.nombre.value.trim();
   if (!name) {
@@ -32,9 +46,10 @@ form.addEventListener("submit", event => {
   }
 
   for (const field of fieldNames) {
-    const value = field === "servicio"
+    let value = field === "servicio"
       ? fields.servicio.selectedOptions[0].text
       : fields[field].value.trim();
+    if (field === "fecha") value = displayDate(value);
     preview.querySelector('[data-preview="' + field + '"]').textContent = value;
   }
 
