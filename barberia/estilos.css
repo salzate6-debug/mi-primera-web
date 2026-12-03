@@ -19,7 +19,14 @@ header {
 }
 .brand { color: #d4a359; font-weight: bold; font-size: 1.25rem; }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
-nav a { color: #ccc; text-decoration: none; font-size: 0.92rem; }
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
 nav a:hover { color: #d4a359; }
 .btn {
   background: #d4a359;
@@ -31,6 +38,7 @@ nav a:hover { color: #d4a359; }
   border: none;
   cursor: pointer;
   font-size: 0.9rem;
+  min-height: 44px;
 }
 .hero {
   background: #1b1b1b;
@@ -74,7 +82,7 @@ li:last-child { border-bottom: none; }
   align-items: baseline;
 }
 .services strong { white-space: nowrap; }
-.services a { color: #d4a359; font-size: 0.85rem; }
+.services a { display: inline-block; padding: 11px 6px; color: #d4a359; font-size: 0.85rem; }
 .tag { color: #a3a3a3; font-size: 0.85rem; }
 .thumb {
   height: 110px;
@@ -175,4 +183,6 @@ nav .btn:hover { color: #111; background: #e6b66e; }
 
 @media (max-width: 560px) {
   .form-grid { grid-template-columns: minmax(0, 1fr); }
+  input, select { min-height: 44px; font-size: 1rem; }
+  .form-actions .btn { width: 100%; }
 }
