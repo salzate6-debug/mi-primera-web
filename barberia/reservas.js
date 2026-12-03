@@ -1,5 +1,6 @@
 const form = document.querySelector("#formCita");
 const preview = document.querySelector("#previewMail");
+const statusMessage = document.querySelector("#estadoCita");
 const fieldNames = ["nombre", "correo", "servicio", "barbero", "fecha", "hora"];
 const fields = Object.fromEntries(fieldNames.map(name => [name, document.getElementById(name)]));
 
@@ -33,6 +34,14 @@ for (const link of document.querySelectorAll("[data-servicio]")) {
   });
 }
 
+function hidePreview() {
+  preview.hidden = true;
+  statusMessage.textContent = "";
+}
+
+form.addEventListener("input", hidePreview);
+form.addEventListener("change", hidePreview);
+
 form.addEventListener("submit", event => {
   event.preventDefault();
   refreshMinimumDate();
@@ -54,4 +63,5 @@ form.addEventListener("submit", event => {
   }
 
   preview.hidden = false;
+  statusMessage.textContent = "Vista previa actualizada debajo del formulario.";
 });
