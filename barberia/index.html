@@ -32,10 +32,10 @@
     <section class="grid-2" id="servicios">
       <div class="card">
         <h2>Servicios y Tarifas</h2>
-        <ul>
-          <li><span>Corte de cabello</span> <strong>$20.000</strong></li>
-          <li><span>Corte + Barba</span> <strong>$32.000</strong></li>
-          <li><span>Arreglo de barba</span> <strong>$15.000</strong></li>
+        <ul class="services">
+          <li><span>Corte de cabello</span> <strong>$20.000</strong> <a href="#cita" data-servicio="corte" aria-label="Elegir corte de cabello">Elegir</a></li>
+          <li><span>Corte + Barba</span> <strong>$32.000</strong> <a href="#cita" data-servicio="combo" aria-label="Elegir corte y barba">Elegir</a></li>
+          <li><span>Arreglo de barba</span> <strong>$15.000</strong> <a href="#cita" data-servicio="barba" aria-label="Elegir arreglo de barba">Elegir</a></li>
         </ul>
       </div>
 
@@ -83,9 +83,9 @@
           <div class="field">
             <label for="servicio">Servicio</label>
             <select id="servicio">
-              <option value="Corte de cabello ($20.000)">Corte de cabello - $20.000</option>
-              <option value="Corte + Barba ($32.000)">Corte + Barba - $32.000</option>
-              <option value="Arreglo de barba ($15.000)">Arreglo de barba - $15.000</option>
+              <option value="corte">Corte de cabello - $20.000</option>
+              <option value="combo">Corte + Barba - $32.000</option>
+              <option value="barba">Arreglo de barba - $15.000</option>
             </select>
           </div>
           <div class="field">

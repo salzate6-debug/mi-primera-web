@@ -14,6 +14,13 @@ fields.fecha.min = localDate(new Date());
 fields.fecha.value = fields.fecha.min;
 fields.nombre.addEventListener("input", () => fields.nombre.setCustomValidity(""));
 
+for (const link of document.querySelectorAll("[data-servicio]")) {
+  link.addEventListener("click", () => {
+    fields.servicio.value = link.dataset.servicio;
+    fields.servicio.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
 form.addEventListener("submit", event => {
   event.preventDefault();
 
@@ -25,7 +32,9 @@ form.addEventListener("submit", event => {
   }
 
   for (const field of fieldNames) {
-    const value = fields[field].value.trim();
+    const value = field === "servicio"
+      ? fields.servicio.selectedOptions[0].text
+      : fields[field].value.trim();
     preview.querySelector('[data-preview="' + field + '"]').textContent = value;
   }
 

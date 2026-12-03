@@ -68,6 +68,13 @@ li {
   gap: 10px;
 }
 li:last-child { border-bottom: none; }
+.services li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+}
+.services strong { white-space: nowrap; }
+.services a { color: #d4a359; font-size: 0.85rem; }
 .tag { color: #a3a3a3; font-size: 0.85rem; }
 .thumb {
   height: 110px;
