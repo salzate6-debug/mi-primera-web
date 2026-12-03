@@ -8,6 +8,7 @@
   <script src="reservas.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div class="wrap">
     <header>
       <div class="brand">Reflejo Barber Shop</div>
@@ -19,7 +20,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
     <section class="hero">
       <h1>Tu estilo, sin enredos ni chats perdidos</h1>
       <p>
@@ -31,10 +32,10 @@
     <section class="grid-2" id="servicios">
       <div class="card">
         <h2>Servicios y Tarifas</h2>
-        <ul>
-          <li><span>Corte de cabello</span> <strong>$20.000</strong></li>
-          <li><span>Corte + Barba</span> <strong>$32.000</strong></li>
-          <li><span>Arreglo de barba</span> <strong>$15.000</strong></li>
+        <ul class="services">
+          <li><span>Corte de cabello</span> <strong>$20.000</strong> <a href="#cita" data-servicio="corte" aria-label="Elegir corte de cabello">Elegir</a></li>
+          <li><span>Corte + Barba</span> <strong>$32.000</strong> <a href="#cita" data-servicio="combo" aria-label="Elegir corte y barba">Elegir</a></li>
+          <li><span>Arreglo de barba</span> <strong>$15.000</strong> <a href="#cita" data-servicio="barba" aria-label="Elegir arreglo de barba">Elegir</a></li>
         </ul>
       </div>
 
@@ -82,9 +83,9 @@
           <div class="field">
             <label for="servicio">Servicio</label>
             <select id="servicio">
-              <option value="Corte de cabello ($20.000)">Corte de cabello - $20.000</option>
-              <option value="Corte + Barba ($32.000)">Corte + Barba - $32.000</option>
-              <option value="Arreglo de barba ($15.000)">Arreglo de barba - $15.000</option>
+              <option value="corte">Corte de cabello - $20.000</option>
+              <option value="combo">Corte + Barba - $32.000</option>
+              <option value="barba">Arreglo de barba - $15.000</option>
             </select>
           </div>
           <div class="field">
@@ -112,10 +113,12 @@
 
         <div class="form-actions">
           <button type="submit" class="btn">Simular reserva y notificación</button>
+          <button type="reset" class="btn btn-secondary">Limpiar formulario</button>
         </div>
       </form>
 
-      <div class="preview-mail" id="previewMail" role="status" hidden>
+      <p class="sr-only" id="estadoCita" role="status"></p>
+      <div class="preview-mail" id="previewMail" hidden>
         <h3>Vista previa de la confirmación</h3>
         <p><strong>Para:</strong> <span data-preview="correo"></span></p>
         <p><strong>Asunto:</strong> Confirmación de reserva - Reflejo Barber Shop</p>
@@ -127,6 +130,9 @@
       </div>
     </section>
     </main>
+    <footer class="site-footer">
+      <a href="../index.html">Volver a Mi primera web</a>
+    </footer>
   </div>
 </body>
 </html>

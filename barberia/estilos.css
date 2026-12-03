@@ -19,7 +19,14 @@ header {
 }
 .brand { color: #d4a359; font-weight: bold; font-size: 1.25rem; }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
-nav a { color: #ccc; text-decoration: none; font-size: 0.92rem; }
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
 nav a:hover { color: #d4a359; }
 .btn {
   background: #d4a359;
@@ -31,6 +38,7 @@ nav a:hover { color: #d4a359; }
   border: none;
   cursor: pointer;
   font-size: 0.9rem;
+  min-height: 44px;
 }
 .hero {
   background: #1b1b1b;
@@ -68,6 +76,13 @@ li {
   gap: 10px;
 }
 li:last-child { border-bottom: none; }
+.services li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+}
+.services strong { white-space: nowrap; }
+.services a { display: inline-block; padding: 11px 6px; color: #d4a359; font-size: 0.85rem; }
 .tag { color: #a3a3a3; font-size: 0.85rem; }
 .thumb {
   height: 110px;
@@ -89,6 +104,29 @@ li:last-child { border-bottom: none; }
 #galeria .grid-3 { margin: 12px 0 0; }
 
 :focus-visible { outline: 2px solid #d4a359; outline-offset: 3px; }
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 10px 14px;
+  background: #d4a359;
+  color: #111;
+  transform: translateY(calc(-100% - 20px));
+}
+.skip-link:focus { transform: none; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.site-footer { margin-top: 22px; padding-top: 16px; border-top: 1px solid #333; }
+.site-footer a { color: #d4a359; }
 
 @media (max-width: 560px) {
   body { padding: 16px; }
@@ -137,10 +175,14 @@ input, select {
 nav .btn { color: #111; }
 nav .btn:hover { color: #111; background: #e6b66e; }
 .form-note { color: #ccc; margin-bottom: 10px; }
-.form-actions { margin-top: 14px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn-secondary { background: transparent; color: #eee; border: 1px solid #68605a; }
+.btn-secondary:hover { border-color: #d4a359; }
 .preview-message { margin-top: 6px; }
 .preview-mail { overflow-wrap: anywhere; }
 
 @media (max-width: 560px) {
   .form-grid { grid-template-columns: minmax(0, 1fr); }
+  input, select { min-height: 44px; font-size: 1rem; }
+  .form-actions .btn { width: 100%; }
 }
