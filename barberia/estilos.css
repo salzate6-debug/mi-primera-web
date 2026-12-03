@@ -167,7 +167,9 @@ input, select {
 nav .btn { color: #111; }
 nav .btn:hover { color: #111; background: #e6b66e; }
 .form-note { color: #ccc; margin-bottom: 10px; }
-.form-actions { margin-top: 14px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn-secondary { background: transparent; color: #eee; border: 1px solid #68605a; }
+.btn-secondary:hover { border-color: #d4a359; }
 .preview-message { margin-top: 6px; }
 .preview-mail { overflow-wrap: anywhere; }
 

@@ -23,7 +23,7 @@ function displayDate(isoDate) {
 }
 
 refreshMinimumDate();
-fields.fecha.value = fields.fecha.min;
+fields.fecha.defaultValue = fields.fecha.min;
 fields.fecha.addEventListener("focus", refreshMinimumDate);
 fields.nombre.addEventListener("input", () => fields.nombre.setCustomValidity(""));
 
@@ -41,6 +41,15 @@ function hidePreview() {
 
 form.addEventListener("input", hidePreview);
 form.addEventListener("change", hidePreview);
+form.addEventListener("reset", () => {
+  refreshMinimumDate();
+  fields.fecha.defaultValue = fields.fecha.min;
+  fields.nombre.setCustomValidity("");
+  hidePreview();
+  for (const detail of preview.querySelectorAll("[data-preview]")) {
+    detail.textContent = "";
+  }
+});
 
 form.addEventListener("submit", event => {
   event.preventDefault();
