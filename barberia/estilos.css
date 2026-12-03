@@ -90,6 +90,20 @@ li:last-child { border-bottom: none; }
 
 :focus-visible { outline: 2px solid #d4a359; outline-offset: 3px; }
 
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 10px 14px;
+  background: #d4a359;
+  color: #111;
+  transform: translateY(calc(-100% - 20px));
+}
+.skip-link:focus { transform: none; }
+.site-footer { margin-top: 22px; padding-top: 16px; border-top: 1px solid #333; }
+.site-footer a { color: #d4a359; }
+
 @media (max-width: 560px) {
   body { padding: 16px; }
   .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
