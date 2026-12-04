@@ -1,76 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reflejo Barber Shop</title>
-  <link rel="stylesheet" href="estilos.css" />
-  <script src="reservas.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171713">
+  <meta name="description" content="Consulta servicios, tarifas y estilos de Reflejo Barber Shop y prueba el formulario de citas.">
+  <title>Reflejo Barber Shop | Servicios y citas</title>
+  <link rel="stylesheet" href="estilos.css?v=a543dfc92e">
+  <script src="reservas.js?v=493f522a35" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <div class="wrap">
-    <header>
-      <div class="brand">Reflejo Barber Shop</div>
-      <nav aria-label="Secciones">
-        <a href="#servicios">Servicios</a>
-        <a href="#barberos">Barberos</a>
-        <a href="#galeria">Estilos</a>
-        <a href="#cita" class="btn">Pedir cita</a>
-      </nav>
-    </header>
-
-    <main id="contenido" tabindex="-1">
-    <section class="hero">
-      <h1>Tu estilo, sin enredos ni chats perdidos</h1>
-      <p>
-        Consulta servicios y precios, mira quién te atiende, revisa estilos de referencia
-        y simula una cita con fecha, hora y vista previa de la confirmación.
-      </p>
+  <header class="site-header frame">
+    <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">R</span><span>Reflejo <small>Barber Shop</small></span></a>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#barberos">Barberos</a>
+      <a href="#galeria">Estilos</a>
+      <a href="#cita" class="button button-small">Pedir cita</a>
+    </nav>
+  </header>
+  <main class="frame" id="contenido" tabindex="-1">
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <h1 id="titulo">Cortes y <em>barba.</em></h1>
+        <p>Consulta nuestras tarifas, conoce a los barberos y prueba cómo sería reservar tu cita.</p>
+        <div class="hero-actions">
+          <a class="button btn" href="#servicios">Ver servicios <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#cita">Ir al formulario <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="../images/reflejo-sillon.jpg" width="720" height="1080" alt="Sillón de cuero negro en una barbería de luz cálida" fetchpriority="high">
+      </figure>
     </section>
 
-    <section class="grid-2" id="servicios">
-      <div class="card">
-        <h2>Servicios y Tarifas</h2>
-        <ul class="services">
-          <li><span>Corte de cabello</span> <strong>$20.000</strong> <a href="#cita" data-servicio="corte" aria-label="Elegir corte de cabello">Elegir</a></li>
-          <li><span>Corte + Barba</span> <strong>$32.000</strong> <a href="#cita" data-servicio="combo" aria-label="Elegir corte y barba">Elegir</a></li>
-          <li><span>Arreglo de barba</span> <strong>$15.000</strong> <a href="#cita" data-servicio="barba" aria-label="Elegir arreglo de barba">Elegir</a></li>
+    <section class="section" id="servicios" aria-labelledby="titulo-servicios">
+      <div class="section-head">
+        <h2 id="titulo-servicios">Servicios y tarifas</h2>
+        <p class="currency">Precios en COP</p>
+      </div>
+      <ul class="services">
+        <li class="service">
+          <h3>Corte de cabello</h3><p>Corte clásico o degradado.</p>
+          <div class="service-bottom"><strong>$20.000</strong><a href="#cita" data-servicio="corte" aria-label="Elegir corte de cabello">Elegir <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="service">
+          <h3>Corte + barba</h3><p>Corte de cabello y arreglo de barba.</p>
+          <div class="service-bottom"><strong>$32.000</strong><a href="#cita" data-servicio="combo" aria-label="Elegir corte y barba">Elegir <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="service">
+          <h3>Arreglo de barba</h3><p>Perfilado y acabado de la barba.</p>
+          <div class="service-bottom"><strong>$15.000</strong><a href="#cita" data-servicio="barba" aria-label="Elegir arreglo de barba">Elegir <span aria-hidden="true">↗</span></a></div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="section info-grid">
+      <section class="info-panel" id="barberos" aria-labelledby="titulo-barberos">
+        <h2 id="titulo-barberos">Conoce al equipo</h2>
+        <ul class="team">
+          <li><span class="initial" aria-hidden="true">C</span><div><h3>Carlos</h3><p>Cortes clásicos y fade.</p></div></li>
+          <li><span class="initial" aria-hidden="true">A</span><div><h3>Andrés</h3><p>Barba y diseño.</p></div></li>
         </ul>
-      </div>
-
-      <div class="card" id="barberos">
-        <h2>Barberos y Novedades</h2>
-        <ul>
-          <li><span>Carlos</span> <span class="tag">Clásico y fade</span></li>
-          <li><span>Andrés</span> <span class="tag">Barba y diseño</span></li>
-          <li><span>Tip del mes</span> <span class="tag">Hidratar barba a diario</span></li>
+        <p class="tip"><strong>Consejo de cuidado.</strong> Hidrata la barba a diario.</p>
+      </section>
+      <section class="info-panel" id="galeria" aria-labelledby="titulo-estilos">
+        <h2 id="titulo-estilos">Estilos destacados</h2>
+        <ul class="styles">
+          <li><h3>Low fade + textura</h3><p>Corte limpio y degradado suave.</p></li>
+          <li><h3>Perfilado de barba</h3><p>Definición con navaja y aceite.</p></li>
+          <li><h3>Clásico ejecutivo</h3><p>Tijera y acabado natural.</p></li>
         </ul>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section class="card" id="galeria">
-      <h2>Estilos destacados</h2>
-      <div class="grid-3">
-        <div>
-          <div class="thumb">Low Fade + Textura</div>
-          <span class="tag">Corte limpio y degradado suave</span>
-        </div>
-        <div>
-          <div class="thumb">Perfilado de Barba</div>
-          <span class="tag">Definición con navaja y aceite</span>
-        </div>
-        <div>
-          <div class="thumb">Clásico Ejecutivo</div>
-          <span class="tag">Tijera y acabado natural</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="card" id="cita">
-      <h2>Solicitud Rápida de Cita</h2>
-      <p class="form-note">Modo de prueba. La simulación no guarda citas ni envía correos.</p>
-      <form id="formCita">
+    <section class="section booking" id="cita" aria-labelledby="titulo-cita">
+      <header class="booking-head">
+        <h2 id="titulo-cita">Simula tu cita</h2>
+        <p id="modo-prueba">Modo de prueba. La simulación no guarda citas ni envía correos.</p>
+      </header>
+      <form id="formCita" aria-describedby="modo-prueba">
         <div class="form-grid">
           <div class="field">
             <label for="nombre">Tu nombre</label>
@@ -129,10 +139,10 @@
         </p>
       </div>
     </section>
-    </main>
-    <footer class="site-footer">
-      <a href="../index.html">Volver a Mi primera web</a>
-    </footer>
-  </div>
+  </main>
+  <footer class="site-footer frame">
+    <a href="../index.html">← Volver a Mi primera web</a>
+    <span>Reflejo Barber Shop</span>
+  </footer>
 </body>
 </html>
