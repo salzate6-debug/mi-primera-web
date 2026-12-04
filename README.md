@@ -13,7 +13,7 @@ La página permite consultar servicios, tarifas, barberos y estilos de corte. De
 
 1. Elige un servicio y un barbero.
 2. Selecciona la fecha y una hora de ejemplo.
-3. Completa el formulario y pulsa **Simular reserva y notificación** para ver la confirmación de prueba.
+3. Completa el formulario y pulsa **Ver vista previa** para ver la confirmación de prueba.
 4. Usa **Limpiar formulario** para empezar de nuevo.
 
 El formulario es una **simulación** que funciona en el navegador. No consulta disponibilidad real, guarda citas ni envía correos.

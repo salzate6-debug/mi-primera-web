@@ -1,64 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi primera web</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            color: #000;
-            line-height: 1.6;
-        }
-        h1, h2, h3 {
-            font-weight: bold;
-        }
-        img {
-            max-width: 400px;
-            height: auto;
-            display: block;
-            margin: 10px 0;
-        }
-        a {
-            color: #0066cc;
-            text-decoration: underline;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e5">
+  <title>Mi primera web | Portafolio</title>
+  <link rel="stylesheet" href="css/portafolio.css?v=f4a0e82fd4">
 </head>
 <body>
-
-    <h1>Bienvenido a mi primera web</h1>
-
-    <h2>Mi blog</h2>
-    <p>Esta sección está destinada a la creación del blog de noticias de mi sitio web.</p>
-
-    <h3>Primera entrada</h3>
-    <!-- Reemplaza "imagen.jpg" por la ruta o enlace de tu imagen -->
-    <img src="images/imagenprompting.jpg" alt="Clase 5 Promptings">
-    
-    <p>Esta es la primera entrada de mi blog. Aquí compartiré mis pensamientos y experiencias sobre diversos temas.</p>
-    
-    <p>
-        <a href="#">Leer entrada completa</a><br>
-        asdas
-    </p>
-
-    <h2>Mi perfil</h2>
-    <p>Esta sección está destinada a la presentación de mi perfil profesional.</p>
-
-    <h2>Mis proyectos</h2>
-    <p>Esta sección está destinada a la presentación de mis proyectos personales y profesionales.</p>
-
-    <p><a href="barberia/index.html">Reflejo Barber Shop</a></p>
-
-    <h2>Páginas de intereses</h2>
-    <p>
-        <a href="https://www.apple.com/co/">Apple Colombia</a> &nbsp; 
-        <a href="https://www.utp.edu.co/">Universidad Tecnológica de Pereira</a>
-    </p>
-
-    <h2>Contacto</h2>
-
+  <header class="site-header frame">
+    <a class="brand" href="./">Mi primera web</a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#blog">Blog</a>
+      <a href="#perfil">Perfil</a>
+    </nav>
+  </header>
+  <main class="frame">
+    <section class="lead" id="proyectos" aria-labelledby="titulo">
+      <div class="lead-copy">
+        <p class="label">Portafolio personal</p>
+        <h1 id="titulo">Mi primera <em>web.</em></h1>
+        <p class="intro">Un espacio para compartir lo que aprendo y los proyectos que construyo en desarrollo de software.</p>
+        <a class="button" href="barberia/index.html">Abrir Reflejo Barber Shop <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="featured" href="barberia/index.html" aria-label="Ver el proyecto Reflejo Barber Shop">
+        <img src="images/reflejo-sillon.jpg" width="720" height="1080" alt="Sillón de barbería de cuero negro bajo luces cálidas" fetchpriority="high">
+        <div class="featured-caption">
+          <div><span class="label">Proyecto destacado</span><strong>Reflejo Barber Shop</strong></div>
+          <span class="featured-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </section>
+    <div class="secondary">
+      <section class="panel" id="blog" aria-labelledby="titulo-blog">
+        <p class="label">Blog</p>
+        <h2 id="titulo-blog">Primera entrada</h2>
+        <img src="images/imagenprompting.jpg" alt="Material de la clase sobre prompts" loading="lazy">
+        <p>En este espacio comparto mis aprendizajes, experiencias y ejercicios de clase.</p>
+      </section>
+      <div class="secondary-side">
+        <section class="panel" id="perfil" aria-labelledby="titulo-perfil">
+          <p class="label">Perfil</p>
+          <h2 id="titulo-perfil">Sobre mí</h2>
+          <p>En este portafolio comparto ejercicios y proyectos de desarrollo de software.</p>
+        </section>
+        <section class="panel" aria-labelledby="titulo-intereses">
+          <h2 id="titulo-intereses">Páginas de interés</h2>
+          <ul class="links">
+            <li><a href="https://www.utp.edu.co/">Universidad Tecnológica de Pereira</a></li>
+            <li><a href="https://www.apple.com/co/">Apple Colombia</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
 </body>
 </html>
