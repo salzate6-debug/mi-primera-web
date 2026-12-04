@@ -104,3 +104,31 @@ input::placeholder { color: #a89a85; opacity: 1; }
   html { scroll-behavior: auto; }
   .btn, .button { transition: none; }
 }
+
+.barber-social-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.barber-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #3a3529;
+  background: #1b1914;
+  color: #f3ead8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.barber-social-btn:hover {
+  background: #d4a359;
+  border-color: #d4a359;
+  color: #14120f;
+}
