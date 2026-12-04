@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f1e5;
+  --ink: #26241d;
+  --muted: #615b4f;
+  --rust: #92452f;
+  --border: #dfd3bf;
+  --serif: Georgia, "Times New Roman", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 14% 21%, #fdf8ee, transparent 58%), var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 5px; }
+.frame { width: min(1200px, calc(100% - 2 * clamp(18px, 5vw, 70px))); margin-inline: auto; }
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  min-height: 80px;
+}
+.brand { font: bold 1.22rem var(--serif); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: clamp(12px, 3vw, 33px); }
+nav a { padding-block: 10px; color: var(--muted); text-decoration: none; font-size: .91rem; font-weight: 650; }
+nav a:hover { color: var(--rust); }
+.lead { display: grid; grid-template-columns: 1.04fr 1fr; gap: clamp(24px, 6vw, 100px); align-items: center; padding-block: clamp(40px, 7vw, 100px); }
+.label { margin: 0; color: var(--rust); font-size: .73rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+h1, h2 { margin: 0; font-family: var(--serif); font-weight: 500; line-height: 1; }
+h1 { margin-top: 14px; font-size: clamp(3.5rem, 8vw, 8rem); letter-spacing: -.075em; }
+h1 em { color: var(--rust); font-weight: inherit; }
+.intro { margin: 21px 0 24px; max-width: 39ch; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.22rem); }
+.button {
+  display: inline-flex; align-items: center; gap: 15px; min-height: 49px; padding: 11px 17px;
+  background: #25271f; color: #fff5e5; border-radius: 5px; font-weight: 700; text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.button:hover { background: #3a3f31; transform: translateY(-2px); }
+.featured { position: relative; isolation: isolate; display: grid; align-content: end; min-height: clamp(340px, 43vw, 550px); border-radius: 13px; overflow: hidden; color: #fff3df; background: #19180f; text-decoration: none; box-shadow: 0 18px 48px #38251930; }
+.featured img, .featured::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.featured img { object-fit: cover; object-position: center 58%; transition: transform .42s ease; }
+.featured:hover img { transform: scale(1.035); }
+.featured::after { content: ""; background: linear-gradient(0deg,#14120ff2 3%,#14120f77 21%,transparent 53%); }
+.featured-caption { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding: clamp(17px, 3vw, 31px); }
+.featured-caption .label { color: #f5c18b; }
+.featured-caption strong { display: block; font: 500 clamp(1.5rem, 3vw, 2.8rem)/1.08 var(--serif); }
+.featured-arrow { display: grid; flex: 0 0 41px; aspect-ratio: 1; place-items: center; border: 1px solid #f2c49590; border-radius: 50%; }
+.secondary { display: grid; grid-template-columns: 1.2fr 1fr; align-items: start; gap: 20px; padding: 0 0 clamp(36px, 7vw, 92px); }
+.secondary-side { display: grid; gap: 20px; }
+.panel { border: 1px solid var(--border); border-radius: 10px; padding: clamp(18px, 3vw, 32px); background: #fffbf370; }
+.panel h2 { font-size: clamp(1.45rem, 3vw, 2.2rem); }
+.panel .label { margin-bottom: 9px; }
+.panel p:not(.label) { color: var(--muted); margin-bottom: 0; }
+.panel img { width: min(100%, 470px); height: auto; display: block; margin-top: 15px; border-radius: 6px; }
+.links { padding-left: 1.1rem; margin-bottom: 0; }
+.links a { color: var(--rust); text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .site-header { min-height: 65px; }
+  .lead, .secondary { grid-template-columns: minmax(0, 1fr); }
+  .lead { padding-top: 35px; }
+  h1 { font-size: clamp(3.15rem, 12vw, 5rem); }
+  .featured { min-height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button, .featured img { transition: none; }
+}
